@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minizai - Screen Pet</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="pet-container" id="petContainer">
+        <!-- Thought Bubble -->
+        <div class="bubble" id="bubble">Hello! 👋</div>
+        
+        <!-- Stats Panel -->
+        <div class="ui-layer stats" id="stats">
+            <div class="stat-bar">
+                <span class="stat-icon" title="Hunger">🍗</span>
+                <div class="stat-container"><div class="stat-fill hunger" id="hunger"></div></div>
+            </div>
+            <div class="stat-bar">
+                <span class="stat-icon" title="Happiness">😊</span>
+                <div class="stat-container"><div class="stat-fill happiness" id="happiness"></div></div>
+            </div>
+            <div class="stat-bar">
+                <span class="stat-icon" title="Energy">⚡</span>
+                <div class="stat-container"><div class="stat-fill energy" id="energy"></div></div>
+            </div>
+            <div class="stat-bar">
+                <span class="stat-icon" title="Cleanliness">✨</span>
+                <div class="stat-container"><div class="stat-fill cleanliness" id="cleanliness"></div></div>
+            </div>
+            <div class="stat-bar">
+                <span class="stat-icon" title="Health">❤️</span>
+                <div class="stat-container"><div class="stat-fill health" id="health"></div></div>
+            </div>
+        </div>
+        
+        <!-- The Pet -->
+        <div id="pet">
+            <img src="assets/dazai/idle.png" class="pet-image" id="petImage" draggable="false">
+        </div>
+        
+        <!-- Quick Controls -->
+        <div class="ui-layer controls">
+            <button class="control-btn" id="feedBtn" onclick="window.pet.feed()" title="Feed">🥔</button>
+            <button class="control-btn" id="playBtn" onclick="window.pet.play()" title="Play">🎮</button>
+            <button class="control-btn" id="batheBtn" onclick="window.pet.bathe()" title="Bathe">🛁</button>
+            <button class="control-btn" id="settingsBtn" onclick="window.pet.openSettings()" title="Settings">⚙️</button>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

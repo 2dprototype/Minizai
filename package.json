@@ -1,0 +1,16 @@
+{
+  "name": "Minizai",
+  "version": "1.0.0",
+  "main": "main.js",
+  "author": "2DPrototype",
+  "scripts": {
+    "start": "electron .",
+    "build-win64": "electron-packager . minizai --overwrite --asar=true --platform=win32 --arch=x64 --icon=icon/icon.ico --prune=true --out=release-builds --version-string.CompanyName=CE --version-string.FileDescription=CE --version-string.ProductName=\"Minizai\""
+  },
+  "dependencies": {
+    "electron": "^40.2.1"
+  },
+  "devDependencies": {
+    "electron-packager": "^15.5.1"
+  }
+}

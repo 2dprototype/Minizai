@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minizai Settings</title>
+    <link rel="stylesheet" href="editor.css" />
+</head>
+<body>
+    <div class="sidebar">
+        <div class="app-brand">
+            <span style="font-size: 24px;">🐾</span>
+            <h1>Minizai Settings</h1>
+        </div>
+        
+        <div class="nav-item active" data-page="general">
+            <span class="nav-icon">🏠</span>
+            <span>General</span>
+        </div>
+        <div class="nav-item" data-page="appearance">
+            <span class="nav-icon">🎨</span>
+            <span>Appearance</span>
+        </div>
+        <div class="nav-item" data-page="physics">
+            <span class="nav-icon">⚖️</span>
+            <span>Physics & Behavior</span>
+        </div>
+        <div class="nav-item" data-page="hitbox">
+            <span class="nav-icon">🎯</span>
+            <span>Hitbox Calibration</span>
+        </div>
+        <div class="nav-item" data-page="stats">
+            <span class="nav-icon">📈</span>
+            <span>Pet Stats</span>
+        </div>
+        <div class="nav-item" data-page="interface">
+            <span class="nav-icon">🖥️</span>
+            <span>Interface</span>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <h2 id="pageTitle">General</h2>
+        </div>
+
+        <div class="content-scroll">
+            <!-- GENERAL PAGE -->
+            <div class="settings-page active" id="page-general">
+                <div class="card">
+                    <div class="card-header">
+                        <p class="card-title">Identity</p>
+                        <p class="card-desc">How your pet identifies on screen.</p>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Pet Name</span>
+                            <span class="desc">The name displayed in thoughts and menus.</span>
+                        </div>
+                        <div class="control-input">
+                            <input type="text" class="input-text" id="petName" placeholder="Enter name">
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Species</span>
+                            <span class="desc">Purely cosmetic categorization.</span>
+                        </div>
+                        <div class="control-input">
+                            <input type="text" class="input-text" id="petSpecies" placeholder="Enter species">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <p class="card-title">Assets</p>
+                        <p class="card-desc">Custom graphics for your pet.</p>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Default Image Path</span>
+                            <span class="desc">Path to the idle sprite (e.g. assets/dazai/idle.png).</span>
+                        </div>
+                        <div class="control-input">
+                            <input type="text" class="input-text" id="petImage" placeholder="Path to image">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <p class="card-title">System</p>
+                        <p class="card-desc">Application behavior on your PC.</p>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Auto-start</span>
+                            <span class="desc">Launch Minizai automatically when you turn on your PC.</span>
+                        </div>
+                        <div class="control-input">
+                            <label class="switch">
+                                <input type="checkbox" id="autoStart">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APPEARANCE PAGE -->
+            <div class="settings-page" id="page-appearance">
+                <div class="card">
+                    <div class="card-header">
+                        <p class="card-title">Visual Styling</p>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Pet Size</span>
+                            <span class="desc">Adjust the rendering scale of the pet.</span>
+                        </div>
+                        <div class="control-input">
+                            <input type="range" class="input-range" id="petSize" min="50" max="400" step="10" value="180">
+                            <span class="value-badge" id="sizeValue">180px</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Color Tint</span>
+                            <span class="desc">Apply a color filter to the sprites.</span>
+                        </div>
+                        <div class="control-input">
+                            <div class="color-grid">
+                                <div class="color-chip active" style="background: #ffffff;" data-color="#ffffff"></div>
+                                <div class="color-chip" style="background: #ffe6e6;" data-color="#ffe6e6"></div>
+                                <div class="color-chip" style="background: #e6ffe6;" data-color="#e6ffe6"></div>
+                                <div class="color-chip" style="background: #e6e6ff;" data-color="#e6e6ff"></div>
+                                <input type="color" id="petColor" value="#ffffff" style="width: 24px; height: 24px; border: none; padding: 0; background: none; cursor: pointer;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHYSICS PAGE -->
+            <div class="settings-page" id="page-physics">
+                <div class="card">
+                    <div class="card-header">
+                        <p class="card-title">Physics Engine</p>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Enable Physics</span>
+                            <span class="desc">Allow the pet to fall and bounce.</span>
+                        </div>
+                        <div class="control-input">
+                            <label class="switch">
+                                <input type="checkbox" id="physicsEnabled" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Bounce Factor</span>
+                            <span class="desc">How much energy is kept after a collision.</span>
+                        </div>
+                        <div class="control-input">
+                            <input type="range" class="input-range" id="bounceAmount" min="0" max="1" step="0.05">
+                            <span class="value-badge" id="bounceValue">0.8</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Gravity Strength</span>
+                            <span class="desc">Acceleration pulling the pet downwards.</span>
+                        </div>
+                        <div class="control-input">
+                            <input type="range" class="input-range" id="gravityAmount" min="0" max="2" step="0.05">
+                            <span class="value-badge" id="gravityValue">0.5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <p class="card-title">Automation</p>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Auto-Interact Interval</span>
+                            <span class="desc">Seconds between random actions (0 to disable).</span>
+                        </div>
+                        <div class="control-input">
+                            <input type="number" class="input-text" id="autoInteract" style="width: 80px;" min="0">
+                            <span style="font-size: 13px; color: var(--text-secondary);">sec</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HITBOX PAGE -->
+            <div class="settings-page" id="page-hitbox">
+                <div class="card">
+                    <div class="card-header">
+                        <p class="card-title">Hitbox Calibration</p>
+                        <p class="card-desc">Define the collision boundaries relative to the sprite.</p>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Width</span>
+                        </div>
+                        <div class="control-input">
+                            <input type="range" class="input-range" id="colWidth" min="0.1" max="1.0" step="0.01">
+                            <span class="value-badge" id="colWidthValue">60%</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Height</span>
+                        </div>
+                        <div class="control-input">
+                            <input type="range" class="input-range" id="colHeight" min="0.1" max="1.0" step="0.01">
+                            <span class="value-badge" id="colHeightValue">80%</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Offset X</span>
+                        </div>
+                        <div class="control-input">
+                            <input type="range" class="input-range" id="colOffsetX" min="-0.5" max="0.5" step="0.01">
+                            <span class="value-badge" id="colOffsetXValue">0</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Offset Y</span>
+                        </div>
+                        <div class="control-input">
+                            <input type="range" class="input-range" id="colOffsetY" min="-0.5" max="0.5" step="0.01">
+                            <span class="value-badge" id="colOffsetYValue">0.1</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Ground Height</span>
+                            <span class="desc">Distance from screen bottom (px).</span>
+                        </div>
+                        <div class="control-input">
+                            <input type="range" class="input-range" id="groundHeight" min="0" max="200" step="1" value="0">
+                            <span class="value-badge" id="groundHeightValue">0px</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Show Debug Box</span>
+                            <span class="desc">Show the red box on the actual pet on screen.</span>
+                        </div>
+                        <div class="control-input">
+                            <label class="switch">
+                                <input type="checkbox" id="debugCollision">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-panel">
+                    <div class="preview-canvas">
+                        <div class="preview-window-sim" id="simWindow">
+                            <img src="assets/dazai/idle.png" id="previewImage" alt="Pet Preview">
+                            <div id="previewHitbox"></div>
+                        </div>
+                    </div>
+                    <div style="padding: 12px; text-align: center; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-secondary);">
+                        The red box is the physical body. The blue dashed line is the transparent window.
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATS PAGE -->
+            <div class="settings-page" id="page-stats">
+                <div class="card">
+                    <div class="card-header">
+                        <p class="card-title">Live Statistics</p>
+                        <p class="card-desc">Manually override pet vitals.</p>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label"><span class="title">Hunger</span></div>
+                        <div class="control-input">
+                            <input type="range" class="input-range" id="statHunger" min="0" max="100">
+                            <span class="value-badge" id="hungerValue">100%</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label"><span class="title">Happiness</span></div>
+                        <div class="control-input">
+                            <input type="range" class="input-range" id="statHappiness" min="0" max="100">
+                            <span class="value-badge" id="happinessValue">100%</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label"><span class="title">Energy</span></div>
+                        <div class="control-input">
+                            <input type="range" class="input-range" id="statEnergy" min="0" max="100">
+                            <span class="value-badge" id="energyValue">100%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INTERFACE PAGE -->
+            <div class="settings-page" id="page-interface">
+                <div class="card">
+                    <div class="card-header">
+                        <p class="card-title">UI Visibility</p>
+                        <p class="card-desc">Control which interface elements are shown by default.</p>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Show Stats Panel</span>
+                            <span class="desc">Toggle visibility of hunger, energy, and health bars.</span>
+                        </div>
+                        <div class="control-input">
+                            <label class="switch">
+                                <input type="checkbox" id="showStats">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span class="title">Show Quick Controls</span>
+                            <span class="desc">Toggle visibility of Feed, Play, and Bathe buttons.</span>
+                        </div>
+                        <div class="control-input">
+                            <label class="switch">
+                                <input type="checkbox" id="showControls">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button class="btn btn-secondary" id="resetBtn">Reset to Default</button>
+            <button class="btn btn-secondary" id="saveBtn">Save Config</button>
+            <button class="btn btn-primary" id="applyBtn">Apply Changes</button>
+        </div>
+    </div>
+
+    <div class="toast" id="saveIndicator">Settings applied successfully!</div>
+    <script src="editor.js"></script>
+</body>
+</html>
